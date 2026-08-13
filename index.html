@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Shinigami System - Connexion</title>
+    <style>
+        /* Reset & global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a0a0a; /* fallback dark red */
+            background-image: url('https://i.ibb.co/ksWtVQT6/F9-FDA513-4-AA8-48-D1-8399-E63-CC8374-CB5.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        /* Overlay sombre pour lisibilité */
+        .overlay {
+            background: rgba(20, 5, 5, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid #8b1a1a;
+        }
+
+        /* Titre */
+        .title {
+            text-align: center;
+            color: #e63946;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #e6394666;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #b02b2b;
+            font-size: 14px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #6b1a1a;
+            padding-bottom: 15px;
+        }
+        .subtitle span {
+            color: #e63946;
+            font-weight: bold;
+        }
+
+        /* Formulaire */
+        .form-group {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            color: #e0b3b3;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            background: #2d1111;
+            border: 1px solid #6b1a1a;
+            border-radius: 10px;
+            color: #f0d0d0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #e63946;
+            box-shadow: 0 0 12px #e6394666;
+            background: #3d1818;
+        }
+        input::placeholder {
+            color: #7a4a4a;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: #a02020;
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.25s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0 #5c1212;
+        }
+        .btn-primary:hover {
+            background: #c02828;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #5c1212;
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #5c1212;
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: 0 4px 0 #5c1212;
+            cursor: not-allowed;
+        }
+
+        /* Zone d'affichage du code */
+        .code-container {
+            margin-top: 25px;
+            background: #1f0b0b;
+            border-radius: 12px;
+            padding: 18px 20px;
+            border: 1px solid #6b1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 70px;
+            transition: 0.3s;
+        }
+        .code-container.hidden {
+            display: none;
+        }
+        .code-value {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ff6b6b;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            flex: 1;
+        }
+        .btn-copy {
+            background: #3d1818;
+            border: 1px solid #8b1a1a;
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: #e0b3b3;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-copy:hover {
+            background: #5c2020;
+            border-color: #e63946;
+            color: #fff;
+        }
+        .btn-copy i {
+            font-style: normal;
+        }
+
+        /* Message d'état */
+        .status {
+            margin-top: 16px;
+            text-align: center;
+            color: #e0b3b3;
+            font-size: 15px;
+            min-height: 24px;
+        }
+        .status.error {
+            color: #ff6b6b;
+        }
+        .status.success {
+            color: #6bff6b;
+        }
+
+        /* Bouton clignotant "Bot on Line" */
+        .bot-status {
+            margin-top: 28px;
+            text-align: center;
+        }
+        .blink-btn {
+            display: inline-block;
+            padding: 10px 28px;
+            background: #1f0b0b;
+            border: 2px solid #e63946;
+            border-radius: 50px;
+            color: #e63946;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: blink 1.2s infinite;
+            box-shadow: 0 0 20px #e6394633;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .blink-btn:hover {
+            background: #2d1111;
+            box-shadow: 0 0 30px #e6394666;
+        }
+        @keyframes blink {
+            0%   { opacity: 1; transform: scale(1); }
+            50%  { opacity: 0.3; transform: scale(0.96); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .overlay { padding: 25px 18px; }
+            .title { font-size: 22px; }
+            .code-value { font-size: 20px; }
+            .blink-btn { font-size: 14px; padding: 8px 18px; }
+        }
+
+        /* Petite info */
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #6b3a3a;
+            font-size: 12px;
+        }
+        .footer a {
+            color: #a02020;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="title">⚔️ 𝗦𝗛𝗜𝗡𝗜𝗚𝗔𝗠𝗜 SYSTEM</div>
+    <div class="subtitle">Version <span>2.0</span> • par <span>kira tech</span></div>
+
+    <!-- Formulaire -->
+    <form id="pairForm">
+        <div class="form-group">
+            <label for="phoneInput">📱 Numéro de téléphone (avec indicatif)</label>
+            <input
+                type="tel"
+                id="phoneInput"
+                placeholder="ex: 212612345678"
+                required
+                autocomplete="off"
+            />
+        </div>
+        <button type="submit" class="btn-primary" id="connectBtn">🔗 Obtenir le code</button>
+    </form>
+
+    <!-- Affichage du code -->
+    <div id="codeContainer" class="code-container hidden">
+        <span class="code-value" id="codeDisplay">••••••</span>
+        <button class="btn-copy" id="copyBtn">
+            <i>📋</i> Copier
+        </button>
+    </div>
+
+    <!-- Messages d'état -->
+    <div id="statusMessage" class="status"></div>
+
+    <!-- Bouton clignotant -->
+    <div class="bot-status">
+        <div class="blink-btn">⚡ Bot on Line</div>
+    </div>
+
+    <div class="footer">
+        <span>🚀 Hébergé sur <a href="https://shinigami-system.onrender.com" target="_blank">Render</a></span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const form = document.getElementById('pairForm');
+        const phoneInput = document.getElementById('phoneInput');
+        const connectBtn = document.getElementById('connectBtn');
+        const codeContainer = document.getElementById('codeContainer');
+        const codeDisplay = document.getElementById('codeDisplay');
+        const copyBtn = document.getElementById('copyBtn');
+        const statusMsg = document.getElementById('statusMessage');
+
+        // URL de base du bot
+        const BASE_URL = 'https://shinigami-system.onrender.com';
+
+        // Fonction pour afficher un message
+        function setStatus(message, type = 'info') {
+            statusMsg.textContent = message;
+            statusMsg.className = 'status';
+            if (type === 'error') statusMsg.classList.add('error');
+            else if (type === 'success') statusMsg.classList.add('success');
+        }
+
+        // Copier le code
+        copyBtn.addEventListener('click', async () => {
+            const code = codeDisplay.textContent;
+            if (!code || code === '••••••') {
+                setStatus('Aucun code à copier.', 'error');
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(code);
+                setStatus('✅ Code copié dans le presse-papiers !', 'success');
+                setTimeout(() => {
+                    if (statusMsg.classList.contains('success')) {
+                        statusMsg.textContent = '';
+                        statusMsg.className = 'status';
+                    }
+                }, 3000);
+            } catch (err) {
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    setStatus('✅ Code copié !', 'success');
+                } catch (e) {
+                    setStatus('❌ Impossible de copier, sélectionnez et copiez manuellement.', 'error');
+                }
+                document.body.removeChild(textArea);
+            }
+        });
+
+        // Soumission du formulaire
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const phone = phoneInput.value.trim();
+            if (!phone) {
+                setStatus('Veuillez entrer un numéro de téléphone.', 'error');
+                return;
+            }
+            // Validation simple : au moins 8 chiffres
+            if (!/^\d{8,15}$/.test(phone.replace(/[^0-9]/g, ''))) {
+                setStatus('Numéro invalide. Utilisez uniquement des chiffres (ex: 212612345678).', 'error');
+                return;
+            }
+
+            // Désactiver le bouton pendant l'appel
+            connectBtn.disabled = true;
+            connectBtn.textContent = '⏳ Connexion...';
+            setStatus('Envoi de la requête au serveur...', 'info');
+            codeContainer.classList.add('hidden');
+
+            try {
+                // Tentative d'appel à l'API du bot.
+                // On essaie d'abord un POST /pair avec le numéro en JSON.
+                const response = await fetch(`${BASE_URL}/pair`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ number: phone }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erreur serveur (${response.status})`);
+                }
+
+                const data = await response.json();
+                // On suppose que le code est dans data.code ou data.pairCode ou data.pairingCode
+                const code = data.code || data.pairCode || data.pairingCode || data.result;
+
+                if (code) {
+                    codeDisplay.textContent = code;
+                    codeContainer.classList.remove('hidden');
+                    setStatus('✅ Code reçu ! Utilisez-le pour appairer votre WhatsApp.', 'success');
+                } else {
+                    // Parfois la réponse est un texte brut
+                    const text = await response.text();
+                    if (text && text.length > 0 && text.length < 20) {
+                        codeDisplay.textContent = text;
+                        codeContainer.classList.remove('hidden');
+                        setStatus('✅ Code reçu !', 'success');
+                    } else {
+                        throw new Error('Aucun code dans la réponse.');
+                    }
+                }
+
+            } catch (error) {
+                console.error('Erreur :', error);
+                setStatus(`❌ Échec : ${error.message}. Vérifiez que le bot est actif et que l'endpoint /pair existe.`, 'error');
+                // On peut tenter un autre endpoint (GET /code?number=...)
+                try {
+                    setStatus('Tentative avec un autre endpoint...', 'info');
+                    const getResp = await fetch(`${BASE_URL}/code?number=${encodeURIComponent(phone)}`);
+                    if (getResp.ok) {
+                        const data = await getResp.json();
+                        const code = data.code || data.pairCode || data.result;
+                        if (code) {
+                            codeDisplay.textContent = code;
+                            codeContainer.classList.remove('hidden');
+                            setStatus('✅ Code reçu (GET) !', 'success');
+                        } else {
+                            throw new Error('Aucun code dans la réponse GET.');
+                        }
+                    } else {
+                        throw new Error(`GET /code échoue (${getResp.status})`);
+                    }
+                } catch (e2) {
+                    setStatus(`❌ Impossible de récupérer le code. Assurez-vous que le bot est bien démarré et que l'API est accessible.`, 'error');
+                }
+            } finally {
+                connectBtn.disabled = false;
+                connectBtn.textContent = '🔗 Obtenir le code';
+            }
+        });
+
+        // Initialiser le statut
+        setStatus('Entrez votre numéro et cliquez sur "Obtenir le code"', 'info');
+    })();
+</script>
+
+</body>
+</html>
