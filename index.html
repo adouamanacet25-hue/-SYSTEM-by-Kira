@@ -284,6 +284,12 @@
 
 <script>
     (function() {
+        // ============================================================
+        //  🔧 MODIFIEZ ICI L'URL DE VOTRE BACKEND RENDER
+        // ============================================================
+        const BASE_URL = 'https://VOTRE_SERVEUR_RENDER.onrender.com'; // <-- CHANGEZ CETTE LIGNE
+        // ============================================================
+
         const form = document.getElementById('pairForm');
         const phoneInput = document.getElementById('phoneInput');
         const connectBtn = document.getElementById('connectBtn');
@@ -291,9 +297,6 @@
         const codeDisplay = document.getElementById('codeDisplay');
         const copyBtn = document.getElementById('copyBtn');
         const statusMsg = document.getElementById('statusMessage');
-
-        // URL de base du bot
-        const BASE_URL = 'https://shinigami-system.onrender.com';
 
         // Fonction pour afficher un message
         function setStatus(message, type = 'info') {
